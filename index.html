@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lari Kocak – Kuis PAI</title>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5a1f3d;--pk:#ff7fae;--pk2:#ffd1e3;--bg1:#fff0f6;--bg2:#e4f0ff;--card:#ffffffd9;--mint:#cdf5e4;--lav:#e2d9ff;--but:#fff3c4;--pea:#ffd9c7;--sky:#d3ecff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ffe3ef;--pk2:#6a3150;--bg1:#2e1830;--bg2:#1c2447;--card:#3b2347d9;--mint:#2f5a50;--lav:#473f78;--but:#5d5535;--pea:#6a4438;--sky:#2f4f70}}
+:root[data-theme="dark"]{--ink:#ffe3ef;--pk2:#6a3150;--bg1:#2e1830;--bg2:#1c2447;--card:#3b2347d9;--mint:#2f5a50;--lav:#473f78;--but:#5d5535;--pea:#6a4438;--sky:#2f4f70}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(170deg,var(--bg1),var(--bg2));overflow-x:hidden}
+h1,h2,.btn,.n{font-family:Chewy,Nunito,sans-serif;font-weight:400}
+main{max-width:520px;margin:0 auto;padding:18px 14px 50px}
+.hero{text-align:center}.hero .r{font-size:70px;display:inline-block;animation:run .6s ease-in-out infinite}
+@keyframes run{50%{transform:translateY(-14px) rotate(-6deg)}}
+h1{font-size:36px;margin:4px 0 2px;color:var(--pk);text-shadow:0 3px 0 #fff}.sub{margin:0 0 14px;font-weight:800}
+.isl{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:3px solid #fff;border-radius:24px;padding:11px 14px;margin-bottom:10px;color:#5a1f3d;cursor:pointer;font:inherit;box-shadow:0 6px 0 #ff7fae44;transition:transform .15s}
+.isl:hover,.isl:focus-visible{transform:rotate(-1deg) scale(1.02);outline:3px solid var(--pk)}
+.isl .em{font-size:30px}.isl b{display:block;font-size:12px;opacity:.7}.n{font-size:18px;line-height:1.1}.st{margin-left:auto;white-space:nowrap}
+.rnd{background:linear-gradient(135deg,#ff9fc4,#b9a4ff);color:#fff}.rnd .n{font-size:21px}
+.card{background:var(--card);backdrop-filter:blur(8px);border:3px solid #fff;border-radius:26px;padding:12px;box-shadow:0 10px 0 #ff7fae33}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:6px}
+.back{background:none;border:0;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.qp{background:#ffffffcc;color:#5a1f3d;border-radius:18px;padding:10px 12px;margin-bottom:8px;animation:pop .3s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.qp p{margin:0 0 6px;font-weight:800;font-size:15px;line-height:1.25}
+.op{display:flex;gap:8px;align-items:flex-start;font-weight:800;font-size:13px;margin-top:4px}
+.op i{flex:none;width:22px;height:22px;border-radius:8px;text-align:center;font:normal 16px/22px Chewy,sans-serif}
+canvas{display:block;width:100%;border-radius:18px;border:3px solid #fff;touch-action:none}
+.ctl{display:flex;gap:10px;margin-top:8px}.ctl button{flex:1;border:0;border-radius:18px;font-size:26px;padding:8px;background:var(--pk);color:#fff;cursor:pointer;box-shadow:0 5px 0 #d94e86}
+.ctl button:active{transform:translateY(4px);box-shadow:0 1px 0 #d94e86}
+#fb{min-height:22px;text-align:center;font-weight:800;font-size:14px;margin:4px 0}
+.btn{border:0;border-radius:99px;padding:10px 26px;font-size:19px;color:#fff;background:var(--pk);cursor:pointer;box-shadow:0 5px 0 #d94e86;margin-top:6px}
+.res{text-align:center}.stars{font-size:32px;letter-spacing:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+const B=[
+{t:"Membiasakan Berpikir & Mencintai Iptek",e:"🔭",c:"--p5",q:[
+["Ayat pertama yang diturunkan, berisi perintah membaca, adalah…","QS Al-‘Alaq ayat 1–5","QS Al-Fatihah","QS Al-Baqarah","QS Al-Ikhlas"],
+["Berpikir mendalam tentang ciptaan Allah disebut…","Tafakur","Tasamuh","Tawakal","Taqlid"],
+["Orang yang berzikir sekaligus berpikir tentang ciptaan Allah (QS Ali Imran 190–191) disebut…","Ulul albab","Munafik","Mustakbirin","Muflis"],
+["QS Ar-Rahman ayat 33 menyatakan manusia bisa menembus langit dan bumi dengan…","Sultan (kekuatan ilmu)","Kekayaan","Jabatan","Keturunan"],
+["Sikap muslim terhadap perkembangan iptek yang tepat adalah…","Memanfaatkannya untuk kebaikan dan menambah iman","Menolaknya sama sekali","Memakainya hanya untuk hiburan","Mengikutinya tanpa menyaring"],
+["Allah akan meninggikan derajat orang beriman dan berilmu, sesuai QS…","Al-Mujadalah ayat 11","Al-Kafirun","Al-Lahab","Al-‘Asr"],
+["Ilmuwan muslim penulis Al-Qanun fi at-Tibb di bidang kedokteran adalah…","Ibnu Sina","Al-Khawarizmi","Ibnu Batutah","Al-Biruni"],
+["Al-Khawarizmi dikenal sebagai tokoh penting di bidang…","Matematika (aljabar)","Pelayaran","Sastra","Arsitektur masjid"],
+["Sikap bijak agar tidak terjebak hoaks di dunia digital adalah…","Menyaring dan memeriksa kebenaran informasi","Langsung membagikan","Percaya semua yang viral","Mengabaikan sumber berita"],
+["Hukum menuntut ilmu bagi setiap muslim adalah…","Wajib","Makruh","Mubah","Haram"]]},
+{t:"Bukti Beriman, Janji, Syukur, Lisan & Aib",e:"💎",c:"--p1",q:[
+["Bukti keimanan seseorang terlihat dari…","Ibadah dan akhlak dalam perbuatan","Banyaknya harta","Pakaian mewah","Ucapan saja"],
+["Salah satu ciri munafik menurut hadis: jika berjanji, ia…","Mengingkari","Menepati","Mencatat","Menunda sedikit"],
+["Memenuhi janji dalam bahasa Arab disebut…","Al-wafa bil ‘ahdi","An-nifaq","Al-ghibah","An-namimah"],
+["QS Al-Isra ayat 34 mengingatkan bahwa janji pasti…","Dimintai pertanggungjawaban","Dilupakan","Gugur sendiri","Boleh diganti"],
+["Contoh syukur dengan lisan adalah…","Mengucapkan alhamdulillah","Menabung","Membersihkan rumah","Menolong teman"],
+["QS Ibrahim ayat 7: jika kita bersyukur, Allah akan…","Menambah nikmat","Mengurangi rezeki","Menunda ujian","Menghapus tugas"],
+["Menurut hadis, orang beriman hendaknya berkata baik atau…","Diam","Berteriak","Berbisik","Berdebat"],
+["Contoh memelihara lisan adalah…","Tidak berkata kasar dan berbohong","Menyindir teman","Menyebar rumor","Mengejek diam-diam"],
+["Orang yang menutupi aib saudaranya akan ditutupi aibnya oleh…","Allah di dunia dan akhirat","Gurunya","Temannya","Tetangganya"],
+["Ghibah artinya…","Membicarakan keburukan orang lain tanpa sepengetahuannya","Memuji teman","Menasihati langsung","Memaafkan"]]},
+{t:"Menghindari Tawuran, Miras & Narkoba",e:"🛡️",c:"--p2",q:[
+["Tawuran dilarang dalam Islam karena…","Merugikan diri sendiri dan orang lain","Melelahkan","Kurang seru","Mengganggu jadwal"],
+["Faktor yang sering memicu perkelahian pelajar adalah…","Emosi tak terkendali dan pergaulan buruk","Rajin belajar","Rajin beribadah","Banyak membaca"],
+["Cara terbaik menyelesaikan masalah antarpelajar adalah…","Musyawarah dan saling memaafkan","Balas dendam","Mengajak teman sekelas","Saling mengancam"],
+["Menurut hadis, setiap yang memabukkan disebut…","Khamr dan hukumnya haram","Obat","Minuman sehat","Mubah"],
+["QS Al-Ma’idah ayat 90 menyebut khamr sebagai…","Perbuatan keji dari setan","Rezeki halal","Sunah","Hiburan biasa"],
+["NAPZA/narkoba adalah singkatan dari narkotika, psikotropika, dan…","Zat adiktif lainnya","Zat aditif makanan","Zat antibodi","Zat anorganik"],
+["Dampak penyalahgunaan narkoba adalah…","Merusak kesehatan fisik, jiwa, dan masa depan","Menambah prestasi","Menambah percaya diri","Menyehatkan tubuh"],
+["Hukum menggunakan narkoba tanpa alasan medis adalah…","Haram","Boleh sesekali","Sunah","Makruh"],
+["Jika ditawari narkoba oleh teman, sikap yang benar adalah…","Menolak tegas dan menjauh","Mencoba sekali","Diam saja","Ikut agar diterima"],
+["Kegiatan positif untuk mengisi waktu luang adalah…","Olahraga, ekskul, dan pengajian","Nongkrong tanpa tujuan","Balap liar","Begadang tanpa arah"]]},
+{t:"Menebarkan Islam dengan Santun: Dakwah, Khutbah & Tablig",e:"🕌",c:"--p4",q:[
+["Dakwah artinya…","Menyeru atau mengajak kepada kebaikan","Menghukum","Menghakimi","Menghindari"],
+["Menurut QS An-Nahl ayat 125, dakwah dilakukan dengan hikmah, pelajaran yang baik, dan…","Berdebat dengan cara yang baik","Memaksa","Mencela","Mengancam"],
+["Salah satu rukun khutbah Jumat adalah…","Berwasiat takwa","Menyanyikan lagu","Bertepuk tangan","Membaca puisi"],
+["Khutbah Jumat disampaikan sebanyak…","Dua kali dengan duduk di antaranya","Satu kali","Tiga kali","Tanpa duduk"],
+["Menyampaikan ajaran Islam kepada orang lain secara umum disebut…","Tablig","Tahajud","Tarawih","Takbiran"],
+["Dakwah bil hal adalah dakwah melalui…","Perbuatan dan keteladanan","Ceramah panjang","Tulisan saja","Paksaan"],
+["Wali Songo menyebarkan Islam di Nusantara dengan cara…","Damai melalui seni dan budaya","Peperangan","Larangan keras","Pemaksaan"],
+["Sifat yang harus dimiliki seorang dai adalah…","Santun dan tidak mencela","Pemarah","Sombong","Suka memaksa"],
+["Hadis “sampaikanlah dariku walau satu ayat” mendorong kita untuk…","Menyampaikan kebaikan sesuai ilmu yang dimiliki","Diam jika belum ahli","Menunggu jadi ustaz","Menyimpan ilmu sendiri"],
+["Dakwah lewat media sosial sebaiknya berisi…","Konten benar, santun, dan bermanfaat","Ujaran kebencian","Berita bohong","Sindiran kelompok lain"]]},
+{t:"Meneladani Ulama Indonesia yang Mendunia",e:"📚",c:"--p3",q:[
+["Syekh Nawawi al-Bantani berasal dari daerah…","Banten","Aceh","Makassar","Pontianak"],
+["Pendiri Nahdlatul Ulama sekaligus Pesantren Tebuireng adalah…","KH Hasyim Asy’ari","KH Ahmad Dahlan","Buya Hamka","Syekh Yusuf"],
+["Pendiri Muhammadiyah adalah…","KH Ahmad Dahlan","KH Hasyim Asy’ari","Syekh Nawawi","Buya Hamka"],
+["Buya Hamka terkenal dengan karya tafsir…","Tafsir Al-Azhar","Tafsir Jalalain","Tafsir Ibnu Katsir","Tafsir Al-Misbah"],
+["Ulama Minangkabau yang menjadi imam Masjidil Haram bermazhab Syafi’i adalah…","Syekh Ahmad Khatib al-Minangkabawi","Syekh Yusuf","Syekh Mahfudz","KH Wahid"],
+["Syekh Yusuf al-Makassari berjuang melawan penjajah dan diasingkan hingga ke…","Afrika Selatan","Jepang","Arab Saudi","Belanda"],
+["Syekh Mahfudz at-Termasi, ahli hadis di Mekah, berasal dari…","Termas, Pacitan","Padang","Medan","Bima"],
+["Resolusi Jihad 22 Oktober 1945 dicetuskan oleh…","KH Hasyim Asy’ari","KH Ahmad Dahlan","Syekh Nawawi","Buya Hamka"],
+["Nilai teladan para ulama Indonesia adalah…","Ikhlas, tekun belajar, dan berjuang","Malas belajar","Mengejar popularitas","Mudah menyerah"],
+["Cara meneladani ulama dalam kehidupan sehari-hari adalah…","Rajin belajar dan mengamalkan ilmu","Menunda belajar","Menyombongkan ilmu","Meniru tanpa memahami"]]}
+];
+const CL=["--sky","--mint","--pea","--lav","--but"],LC=["#ff9fc4","#8fe0bd","#b9a4ff"],LT=["A","B","C"];
+const $=s=>document.querySelector(s),app=$('#app');
+let best={};try{best=JSON.parse(localStorage.getItem('lk')||'{}')}catch(e){}
+const sv=()=>{try{localStorage.setItem('lk',JSON.stringify(best))}catch(e){}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const star=n=>'🌟'.repeat(n)+'🤍'.repeat(3-n);
+const OKS=["Pas banget masuk gerbangnya! ✨","Hamster lincah! 💨","Jalur kamu tepat!","Auto lolos, Kak 🌸"];
+const NOS=["Nabrak gerbang salah 💥","Aduh, hamster pusing 😵‍💫","Salah jalur! Awas hati kamu 💔","Tabrakan lucu, tapi nilai hilang 🙈"];
+let stop=()=>{};
+function home(){
+stop();
+app.innerHTML=`<div class="hero"><div class="r">🐹</div><h1>Lari Kocak</h1><p class="sub">Geser ke jalur yang benar sebelum gerbangnya sampai!</p></div>`+
+`<button class="isl rnd" data-i="r"><span class="em">🎲</span><span><b>Mode seru · 20 soal dari semua bab</b><span class="n">Lari Acak!</span></span><span class="st">${star(best.r||0)}</span></button>`+
+B.map((b,i)=>`<button class="isl" style="background:var(${CL[i]})" data-i="${i}"><span class="em">${b.e}</span><span><b>Jalur ${i+1} · 10 soal</b><span class="n">${b.t}</span></span><span class="st">${star(best[i]||0)}</span></button>`).join('');
+app.querySelectorAll('.isl').forEach(x=>x.onclick=()=>play(x.dataset.i));
+}
+function play(k){
+stop();
+const all=k==='r',pool=all?B.flatMap((b,i)=>b.q.map(q=>[...q,i])):B[k].q.map(q=>[...q,+k]),qs=sh(pool).slice(0,all?20:10),T=qs.length;
+let n=0,sc=0,lives=3,lane=1,px=1,t=-1,dur=7,cl=0,off=0,shake=0,flash=0,alive=true,last=0,P=[];
+app.innerHTML=`<div class="card"><div class="top"><button class="back">← Menu</button><span id="inf"></span></div><div class="qp" id="qp"></div><canvas id="cv" width="720" height="520"></canvas><div id="fb"></div><div class="ctl"><button id="L" aria-label="Kiri">◀</button><button id="R" aria-label="Kanan">▶</button></div></div>`;
+const cv=$('#cv'),c=cv.getContext('2d'),W=720,H=520,hy=H*.28,py=H*.8;
+const mv=d=>{lane=Math.max(0,Math.min(2,lane+d))};
+$('#L').onclick=()=>mv(-1);$('#R').onclick=()=>mv(1);$('.back').onclick=home;
+const kd=e=>{if(e.key==='ArrowLeft'||e.key==='a')mv(-1);if(e.key==='ArrowRight'||e.key==='d')mv(1)};
+let sx=null;cv.ontouchstart=e=>{sx=e.touches[0].clientX};cv.ontouchend=e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>25)mv(d>0?1:-1);sx=null};
+addEventListener('keydown',kd);
+stop=()=>{alive=false;removeEventListener('keydown',kd)};
+const inf=()=>$('#inf').textContent=`${'💗'.repeat(lives)}${'🖤'.repeat(3-lives)} · ⭐ ${sc} · ${Math.min(n+1,T)}/${T}`;
+function spawn(){
+const [q,...r]=qs[n],ci=r.pop(),o=sh(r.map((x,i)=>({x,ok:i===0})));
+cl=o.findIndex(x=>x.ok);dur=Math.max(5,8-n*.15);t=0;
+$('#qp').innerHTML=`<p>${B[ci].e} ${q}</p>`+o.map((x,i)=>`<div class="op"><i style="background:${LC[i]}">${LT[i]}</i><span>${x.x}</span></div>`).join('');
+inf();
+}
+function resolve(ok){
+t=-1;
+if(ok){sc++;for(let i=0;i<14;i++)P.push({x:W/2+(lane-1)*(12+W*.27),y:py-20,vx:Math.random()*300-150,vy:-Math.random()*320-60,l:1,e:['✨','💗','🌸'][i%3]})}else{lives--;shake=.45;flash=.5}
+$('#fb').textContent=ok?pick(OKS):pick(NOS);n++;inf();
+setTimeout(()=>{if(!alive)return;if(lives<=0||n>=T)end();else{$('#fb').textContent='';spawn()}},1200);
+}
+function end(){
+stop();
+const r=sc/T,s=r>=.9?3:r>=.7?2:r>=.5?1:0;if(s>(best[k]||0)){best[k]=s;sv()}
+const m=lives<=0?"Hati habis! Hamster perlu istirahat dulu 😴":["Ayo coba lagi, pasti bisa 💪","Lumayan! Hamster mulai ngebut 🐹","Keren! Jalurmu hampir sempurna 🌸","SEMPURNA! Hamster jadi pelari legendaris 👑"][s];
+app.innerHTML=`<div class="card res"><div style="font-size:72px;animation:run .8s infinite">${['😵','😋','🤩','👑'][s]}</div><h2 style="font-size:32px;margin:0">${sc}/${T}</h2><div class="stars">${star(s)}</div><p style="font-weight:800">${m}</p><button class="btn" id="re">Lari lagi</button> <button class="btn" id="hm" style="background:#b79cff;box-shadow:0 5px 0 #8b6ee0">Menu</button></div>`;
+$('#re').onclick=()=>play(k);$('#hm').onclick=home;
+}
+const rr=(x,y,w,h,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)};
+function draw(dt){
+off=(off+dt*.9)%1;px+=(lane-px)*Math.min(1,dt*14);
+const sx=shake>0?(Math.random()-.5)*14:0;shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt);
+c.save();c.translate(sx,0);
+let g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#cfe6ff');g.addColorStop(1,'#ffe3ef');c.fillStyle=g;c.fillRect(-20,0,W+40,hy+2);
+c.fillStyle='#d3f5e6';c.fillRect(-20,hy,W+40,H);
+c.font='54px serif';c.textAlign='center';c.fillText('☁️',(off*W*1.4+120)%(W+120)-60,hy*.6);c.fillText('🌈',W*.78,hy-6);
+const lw=s=>12+W*.27*s;
+c.fillStyle='#ffd1e3';c.beginPath();c.moveTo(W/2-1.5*lw(0),hy);c.lineTo(W/2+1.5*lw(0),hy);c.lineTo(W/2+1.5*lw(1.12),H);c.lineTo(W/2-1.5*lw(1.12),H);c.fill();
+for(let i=0;i<10;i++){const u=(i/10+off/10)%1,s=u*u,y=hy+(py-hy)*s,w=1.5*lw(s);c.fillStyle='#ffffff55';c.fillRect(W/2-w,y,2*w,3+8*s)}
+c.strokeStyle='#ffffffaa';c.lineWidth=4;[-.5,.5].forEach(d=>{c.beginPath();c.moveTo(W/2+d*lw(0),hy);c.lineTo(W/2+d*lw(1.12),H);c.stroke()});
+if(t>=0){
+t+=dt/dur;const s=Math.min(t,1)**2,y=hy+(py-hy)*s,l=lw(s),w=l*.86,h=16+110*s;
+for(let i=0;i<3;i++){const x=W/2+(i-1)*l;c.fillStyle='#5a1f3d44';c.fillRect(x-w/2+4,y-h,5+4*s,h);c.fillRect(x+w/2-9,y-h,5+4*s,h);
+c.fillStyle=LC[i];rr(x-w/2,y-h,w,h*.62,10*s+3);c.fill();c.lineWidth=2+3*s;c.strokeStyle='#fff';c.stroke();
+c.fillStyle='#4a1530';c.font=`${14+80*s}px Chewy,sans-serif`;c.textBaseline='middle';c.fillText(LT[i],x,y-h*.31);c.textBaseline='alphabetic'}
+if(t>=1)resolve(Math.round(px)===cl&&lane===cl);
+}
+const X=W/2+(px-1)*lw(1),bob=Math.abs(Math.sin(performance.now()/110))*14;
+c.fillStyle='#5a1f3d33';c.beginPath();c.ellipse(X,py+10,38,10,0,0,7);c.fill();
+c.font='76px serif';c.fillText('🐹',X,py-bob+4);
+P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.l-=dt*1.1;c.globalAlpha=Math.max(0,p.l);c.font='30px serif';c.fillText(p.e,p.x,p.y)});c.globalAlpha=1;
+c.restore();
+if(flash>0){c.fillStyle=`rgba(255,100,140,${flash*.5})`;c.fillRect(0,0,W,H)}
+}
+function loop(ts){if(!alive)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;draw(dt);requestAnimationFrame(loop)}
+spawn();requestAnimationFrame(loop);
+}
+home();
+</script></body></html>
